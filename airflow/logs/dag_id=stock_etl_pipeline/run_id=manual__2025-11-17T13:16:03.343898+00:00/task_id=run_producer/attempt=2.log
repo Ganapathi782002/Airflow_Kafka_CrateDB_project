@@ -1,0 +1,33 @@
+[2025-11-17T13:20:46.769+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T13:16:03.343898+00:00 [queued]>
+[2025-11-17T13:20:46.778+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T13:16:03.343898+00:00 [queued]>
+[2025-11-17T13:20:46.779+0000] {taskinstance.py:2171} INFO - Starting attempt 2 of 2
+[2025-11-17T13:20:46.798+0000] {taskinstance.py:2192} INFO - Executing <Task(BashOperator): run_producer> on 2025-11-17 13:16:03.343898+00:00
+[2025-11-17T13:20:46.804+0000] {standard_task_runner.py:60} INFO - Started process 884 to run task
+[2025-11-17T13:20:46.809+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'stock_etl_pipeline', 'run_producer', 'manual__2025-11-17T13:16:03.343898+00:00', '--job-id', '44', '--raw', '--subdir', 'DAGS_FOLDER/stock_pipeline_dag.py', '--cfg-path', '/tmp/tmpe0d3yvu3']
+[2025-11-17T13:20:46.812+0000] {standard_task_runner.py:88} INFO - Job 44: Subtask run_producer
+[2025-11-17T13:20:46.828+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.8/site-packages/airflow/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-11-17T13:20:46.857+0000] {task_command.py:423} INFO - Running <TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T13:16:03.343898+00:00 [running]> on host 53405523501b
+[2025-11-17T13:20:47.012+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='ganapathikannikeswaran@gmail.com' AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='stock_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_producer' AIRFLOW_CTX_EXECUTION_DATE='2025-11-17T13:16:03.343898+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-17T13:16:03.343898+00:00'
+[2025-11-17T13:20:47.013+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-11-17T13:20:47.013+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/producer.py']
+[2025-11-17T13:20:47.021+0000] {subprocess.py:86} INFO - Output:
+[2025-11-17T13:22:22.454+0000] {local_task_job_runner.py:302} WARNING - State of this instance has been externally set to None. Terminating instance.
+[2025-11-17T13:22:22.455+0000] {process_utils.py:131} INFO - Sending Signals.SIGTERM to group 884. PIDs of all processes in the group: [885, 884]
+[2025-11-17T13:22:22.455+0000] {process_utils.py:86} INFO - Sending the signal Signals.SIGTERM to group 884
+[2025-11-17T13:22:22.456+0000] {taskinstance.py:2451} ERROR - Received SIGTERM. Terminating subprocesses.
+[2025-11-17T13:22:22.456+0000] {subprocess.py:104} INFO - Sending SIGTERM signal to process group
+[2025-11-17T13:22:22.463+0000] {taskinstance.py:2699} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 203, in execute
+    result = self.subprocess_hook.run_command(
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/hooks/subprocess.py", line 91, in run_command
+    for raw_line in iter(self.sub_process.stdout.readline, b""):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 2453, in signal_handler
+    raise AirflowException("Task received SIGTERM signal")
+airflow.exceptions.AirflowException: Task received SIGTERM signal
+[2025-11-17T13:22:22.466+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=stock_etl_pipeline, task_id=run_producer, execution_date=20251117T131603, start_date=20251117T132046, end_date=20251117T132222
+[2025-11-17T13:22:22.477+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 44 for task run_producer (Task received SIGTERM signal; 884)
+[2025-11-17T13:22:22.509+0000] {process_utils.py:79} INFO - Process psutil.Process(pid=885, status='terminated', started='13:20:46') (885) terminated with exit code None
+[2025-11-17T13:22:22.510+0000] {process_utils.py:79} INFO - Process psutil.Process(pid=884, status='terminated', exitcode=1, started='13:20:46') (884) terminated with exit code 1

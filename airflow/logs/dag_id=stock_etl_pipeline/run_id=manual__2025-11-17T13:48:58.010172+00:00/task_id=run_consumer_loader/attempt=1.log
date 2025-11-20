@@ -1,0 +1,38 @@
+[2025-11-17T13:52:29.312+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T13:48:58.010172+00:00 [queued]>
+[2025-11-17T13:52:29.319+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T13:48:58.010172+00:00 [queued]>
+[2025-11-17T13:52:29.319+0000] {taskinstance.py:2171} INFO - Starting attempt 1 of 2
+[2025-11-17T13:52:29.331+0000] {taskinstance.py:2192} INFO - Executing <Task(BashOperator): run_consumer_loader> on 2025-11-17 13:48:58.010172+00:00
+[2025-11-17T13:52:29.335+0000] {standard_task_runner.py:60} INFO - Started process 751 to run task
+[2025-11-17T13:52:29.338+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'stock_etl_pipeline', 'run_consumer_loader', 'manual__2025-11-17T13:48:58.010172+00:00', '--job-id', '55', '--raw', '--subdir', 'DAGS_FOLDER/stock_pipeline_dag.py', '--cfg-path', '/tmp/tmpi3d4w9mh']
+[2025-11-17T13:52:29.339+0000] {standard_task_runner.py:88} INFO - Job 55: Subtask run_consumer_loader
+[2025-11-17T13:52:29.351+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.8/site-packages/airflow/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-11-17T13:52:29.366+0000] {task_command.py:423} INFO - Running <TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T13:48:58.010172+00:00 [running]> on host 7764dc1e24d6
+[2025-11-17T13:52:29.506+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='ganapathikannikeswaran@gmail.com' AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='stock_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_consumer_loader' AIRFLOW_CTX_EXECUTION_DATE='2025-11-17T13:48:58.010172+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-17T13:48:58.010172+00:00'
+[2025-11-17T13:52:29.507+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-11-17T13:52:29.508+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/consumer_loader.py']
+[2025-11-17T13:52:29.517+0000] {subprocess.py:86} INFO - Output:
+[2025-11-17T13:52:39.973+0000] {subprocess.py:93} INFO - Connected to CrateDB.
+[2025-11-17T13:52:39.974+0000] {subprocess.py:93} INFO - Connected to Kafka consumer.
+[2025-11-17T13:52:39.974+0000] {subprocess.py:93} INFO - Truncating 'stocks' table before load...
+[2025-11-17T13:52:39.974+0000] {subprocess.py:93} INFO - Table truncated successfully.
+[2025-11-17T13:52:39.975+0000] {subprocess.py:93} INFO - Starting consumer loop...
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for RELIANCE.BSE at 1763386690854
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for TCS.BSE at 1763386706439
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for HDFCBANK.BSE at 1763386721750
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for INFY.BSE at 1763386737091
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for RELIANCE.BSE at 1763387344143
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for TCS.BSE at 1763387359505
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for HDFCBANK.BSE at 1763387374842
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for INFY.BSE at 1763387390227
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for BAJAJFINSV.BSE at 1763387405511
+[2025-11-17T13:52:39.976+0000] {subprocess.py:93} INFO - Loaded data for MARUTI.BSE at 1763387436277
+[2025-11-17T13:52:39.977+0000] {subprocess.py:93} INFO - Loaded data for KOTAKBANK.BSE at 1763387451567
+[2025-11-17T13:52:39.977+0000] {subprocess.py:93} INFO - Loaded data for HCLTECH.BSE at 1763387466904
+[2025-11-17T13:52:39.977+0000] {subprocess.py:93} INFO - Loaded data for ICICIBANK.BSE at 1763387482203
+[2025-11-17T13:52:39.977+0000] {subprocess.py:93} INFO - Loaded data for SIEMENS.BSE at 1763387514306
+[2025-11-17T13:52:39.977+0000] {subprocess.py:93} INFO - Loaded data for TVSMOTOR.BSE at 1763387530869
+[2025-11-17T13:52:39.978+0000] {subprocess.py:93} INFO - Consumer job finished. Processed 15 messages.
+[2025-11-17T13:52:40.007+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-11-17T13:52:40.024+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=stock_etl_pipeline, task_id=run_consumer_loader, execution_date=20251117T134858, start_date=20251117T135229, end_date=20251117T135240
+[2025-11-17T13:52:40.065+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-11-17T13:52:40.079+0000] {taskinstance.py:3281} INFO - 1 downstream tasks scheduled from follow-on schedule check

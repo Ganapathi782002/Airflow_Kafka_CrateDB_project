@@ -1,0 +1,58 @@
+[2025-11-17T05:30:59.683+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T04:52:33.773338+00:00 [queued]>
+[2025-11-17T05:30:59.688+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T04:52:33.773338+00:00 [queued]>
+[2025-11-17T05:30:59.688+0000] {taskinstance.py:2171} INFO - Starting attempt 7 of 8
+[2025-11-17T05:30:59.700+0000] {taskinstance.py:2192} INFO - Executing <Task(BashOperator): run_producer> on 2025-11-17 04:52:33.773338+00:00
+[2025-11-17T05:30:59.704+0000] {standard_task_runner.py:60} INFO - Started process 1989 to run task
+[2025-11-17T05:30:59.707+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'stock_etl_pipeline', 'run_producer', 'manual__2025-11-17T04:52:33.773338+00:00', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/stock_pipeline_dag.py', '--cfg-path', '/tmp/tmpdfakoxs8']
+[2025-11-17T05:30:59.708+0000] {standard_task_runner.py:88} INFO - Job 8: Subtask run_producer
+[2025-11-17T05:30:59.720+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.8/site-packages/airflow/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-11-17T05:30:59.737+0000] {task_command.py:423} INFO - Running <TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T04:52:33.773338+00:00 [running]> on host ba7cbeaad539
+[2025-11-17T05:30:59.891+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='ganapathikannikeswaran@gmail.com' AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='stock_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_producer' AIRFLOW_CTX_EXECUTION_DATE='2025-11-17T04:52:33.773338+00:00' AIRFLOW_CTX_TRY_NUMBER='7' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-17T04:52:33.773338+00:00'
+[2025-11-17T05:30:59.892+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-11-17T05:30:59.892+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'pip install "yfinance==0.2.37" "multitasking==0.0.11" kafka-python && python /opt/airflow/scripts/producer.py']
+[2025-11-17T05:30:59.905+0000] {subprocess.py:86} INFO - Output:
+[2025-11-17T05:31:00.369+0000] {subprocess.py:93} INFO - Defaulting to user installation because normal site-packages is not writeable
+[2025-11-17T05:31:00.539+0000] {subprocess.py:93} INFO - Requirement already satisfied: yfinance==0.2.37 in /home/airflow/.local/lib/python3.8/site-packages (0.2.37)
+[2025-11-17T05:31:00.540+0000] {subprocess.py:93} INFO - Requirement already satisfied: multitasking==0.0.11 in /home/airflow/.local/lib/python3.8/site-packages (0.0.11)
+[2025-11-17T05:31:00.541+0000] {subprocess.py:93} INFO - Requirement already satisfied: kafka-python in /home/airflow/.local/lib/python3.8/site-packages (2.2.15)
+[2025-11-17T05:31:00.553+0000] {subprocess.py:93} INFO - Requirement already satisfied: pandas>=1.3.0 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (2.0.3)
+[2025-11-17T05:31:00.553+0000] {subprocess.py:93} INFO - Requirement already satisfied: numpy>=1.16.5 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (1.24.4)
+[2025-11-17T05:31:00.554+0000] {subprocess.py:93} INFO - Requirement already satisfied: requests>=2.31 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (2.31.0)
+[2025-11-17T05:31:00.555+0000] {subprocess.py:93} INFO - Requirement already satisfied: lxml>=4.9.1 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (4.9.3)
+[2025-11-17T05:31:00.556+0000] {subprocess.py:93} INFO - Requirement already satisfied: appdirs>=1.4.4 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (1.4.4)
+[2025-11-17T05:31:00.557+0000] {subprocess.py:93} INFO - Requirement already satisfied: pytz>=2022.5 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (2023.3.post1)
+[2025-11-17T05:31:00.557+0000] {subprocess.py:93} INFO - Requirement already satisfied: frozendict>=2.3.4 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (2.4.7)
+[2025-11-17T05:31:00.558+0000] {subprocess.py:93} INFO - Requirement already satisfied: peewee>=3.16.2 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (3.18.3)
+[2025-11-17T05:31:00.559+0000] {subprocess.py:93} INFO - Requirement already satisfied: beautifulsoup4>=4.11.1 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (4.12.2)
+[2025-11-17T05:31:00.560+0000] {subprocess.py:93} INFO - Requirement already satisfied: html5lib>=1.1 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (1.1)
+[2025-11-17T05:31:00.573+0000] {subprocess.py:93} INFO - Requirement already satisfied: soupsieve>1.2 in /home/airflow/.local/lib/python3.8/site-packages (from beautifulsoup4>=4.11.1->yfinance==0.2.37) (2.5)
+[2025-11-17T05:31:00.583+0000] {subprocess.py:93} INFO - Requirement already satisfied: six>=1.9 in /home/airflow/.local/lib/python3.8/site-packages (from html5lib>=1.1->yfinance==0.2.37) (1.16.0)
+[2025-11-17T05:31:00.583+0000] {subprocess.py:93} INFO - Requirement already satisfied: webencodings in /home/airflow/.local/lib/python3.8/site-packages (from html5lib>=1.1->yfinance==0.2.37) (0.5.1)
+[2025-11-17T05:31:00.669+0000] {subprocess.py:93} INFO - Requirement already satisfied: python-dateutil>=2.8.2 in /home/airflow/.local/lib/python3.8/site-packages (from pandas>=1.3.0->yfinance==0.2.37) (2.8.2)
+[2025-11-17T05:31:00.670+0000] {subprocess.py:93} INFO - Requirement already satisfied: tzdata>=2022.1 in /home/airflow/.local/lib/python3.8/site-packages (from pandas>=1.3.0->yfinance==0.2.37) (2023.3)
+[2025-11-17T05:31:00.679+0000] {subprocess.py:93} INFO - Requirement already satisfied: charset-normalizer<4,>=2 in /home/airflow/.local/lib/python3.8/site-packages (from requests>=2.31->yfinance==0.2.37) (3.3.2)
+[2025-11-17T05:31:00.680+0000] {subprocess.py:93} INFO - Requirement already satisfied: idna<4,>=2.5 in /home/airflow/.local/lib/python3.8/site-packages (from requests>=2.31->yfinance==0.2.37) (3.6)
+[2025-11-17T05:31:00.681+0000] {subprocess.py:93} INFO - Requirement already satisfied: urllib3<3,>=1.21.1 in /home/airflow/.local/lib/python3.8/site-packages (from requests>=2.31->yfinance==0.2.37) (1.26.18)
+[2025-11-17T05:31:00.682+0000] {subprocess.py:93} INFO - Requirement already satisfied: certifi>=2017.4.17 in /home/airflow/.local/lib/python3.8/site-packages (from requests>=2.31->yfinance==0.2.37) (2025.11.12)
+[2025-11-17T05:31:07.358+0000] {subprocess.py:93} INFO - 
+[2025-11-17T05:31:07.359+0000] {subprocess.py:93} INFO - [notice] A new release of pip is available: 23.3.2 -> 25.0.1
+[2025-11-17T05:31:07.359+0000] {subprocess.py:93} INFO - [notice] To update, run: python -m pip install --upgrade pip
+[2025-11-17T05:31:09.762+0000] {subprocess.py:93} INFO - 429 Client Error: Too Many Requests for url: https://query2.finance.yahoo.com/v10/finance/quoteSummary/RELIANCE.NS?modules=financialData%2CquoteType%2CdefaultKeyStatistics%2CassetProfile%2CsummaryDetail&corsDomain=finance.yahoo.com&formatted=false&symbol=RELIANCE.NS&crumb=Edge%3A+Too+Many+Requests
+[2025-11-17T05:31:12.001+0000] {subprocess.py:93} INFO - 429 Client Error: Too Many Requests for url: https://query2.finance.yahoo.com/v10/finance/quoteSummary/TCS.NS?modules=financialData%2CquoteType%2CdefaultKeyStatistics%2CassetProfile%2CsummaryDetail&corsDomain=finance.yahoo.com&formatted=false&symbol=TCS.NS&crumb=Edge%3A+Too+Many+Requests
+[2025-11-17T05:31:13.349+0000] {subprocess.py:93} INFO - 429 Client Error: Too Many Requests for url: https://query2.finance.yahoo.com/v10/finance/quoteSummary/HDFCBANK.NS?modules=financialData%2CquoteType%2CdefaultKeyStatistics%2CassetProfile%2CsummaryDetail&corsDomain=finance.yahoo.com&formatted=false&symbol=HDFCBANK.NS&crumb=Edge%3A+Too+Many+Requests
+[2025-11-17T05:31:14.853+0000] {subprocess.py:93} INFO - 429 Client Error: Too Many Requests for url: https://query2.finance.yahoo.com/v10/finance/quoteSummary/INFY.NS?modules=financialData%2CquoteType%2CdefaultKeyStatistics%2CassetProfile%2CsummaryDetail&corsDomain=finance.yahoo.com&formatted=false&symbol=INFY.NS&crumb=Edge%3A+Too+Many+Requests
+[2025-11-17T05:31:15.859+0000] {subprocess.py:93} INFO - Connected to Kafka producer.
+[2025-11-17T05:31:15.859+0000] {subprocess.py:93} INFO - Fetching data for stocks: ['RELIANCE.NS', 'TCS.NS', 'HDFCBANK.NS', 'INFY.NS']
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - yfinance error for RELIANCE.NS: Expecting value: line 1 column 1 (char 0)
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - No valid data received for RELIANCE.NS
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - yfinance error for TCS.NS: Expecting value: line 1 column 1 (char 0)
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - No valid data received for TCS.NS
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - yfinance error for HDFCBANK.NS: Expecting value: line 1 column 1 (char 0)
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - No valid data received for HDFCBANK.NS
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - yfinance error for INFY.NS: Expecting value: line 1 column 1 (char 0)
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - No valid data received for INFY.NS
+[2025-11-17T05:31:15.860+0000] {subprocess.py:93} INFO - Producer job finished.
+[2025-11-17T05:31:15.970+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-11-17T05:31:15.988+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=stock_etl_pipeline, task_id=run_producer, execution_date=20251117T045233, start_date=20251117T053059, end_date=20251117T053115
+[2025-11-17T05:31:16.012+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-11-17T05:31:16.026+0000] {taskinstance.py:3281} INFO - 1 downstream tasks scheduled from follow-on schedule check

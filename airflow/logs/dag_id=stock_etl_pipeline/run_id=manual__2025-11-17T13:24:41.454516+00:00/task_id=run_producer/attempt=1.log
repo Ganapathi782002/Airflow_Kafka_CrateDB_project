@@ -1,0 +1,38 @@
+[2025-11-17T13:24:45.314+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T13:24:41.454516+00:00 [queued]>
+[2025-11-17T13:24:45.320+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T13:24:41.454516+00:00 [queued]>
+[2025-11-17T13:24:45.321+0000] {taskinstance.py:2171} INFO - Starting attempt 1 of 2
+[2025-11-17T13:24:45.345+0000] {taskinstance.py:2192} INFO - Executing <Task(BashOperator): run_producer> on 2025-11-17 13:24:41.454516+00:00
+[2025-11-17T13:24:45.356+0000] {standard_task_runner.py:60} INFO - Started process 1054 to run task
+[2025-11-17T13:24:45.363+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'stock_etl_pipeline', 'run_producer', 'manual__2025-11-17T13:24:41.454516+00:00', '--job-id', '45', '--raw', '--subdir', 'DAGS_FOLDER/stock_pipeline_dag.py', '--cfg-path', '/tmp/tmpgd1__vps']
+[2025-11-17T13:24:45.366+0000] {standard_task_runner.py:88} INFO - Job 45: Subtask run_producer
+[2025-11-17T13:24:45.389+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.8/site-packages/airflow/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-11-17T13:24:45.412+0000] {task_command.py:423} INFO - Running <TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T13:24:41.454516+00:00 [running]> on host 53405523501b
+[2025-11-17T13:24:45.608+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='ganapathikannikeswaran@gmail.com' AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='stock_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_producer' AIRFLOW_CTX_EXECUTION_DATE='2025-11-17T13:24:41.454516+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-17T13:24:41.454516+00:00'
+[2025-11-17T13:24:45.612+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-11-17T13:24:45.612+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/producer.py']
+[2025-11-17T13:24:45.632+0000] {subprocess.py:86} INFO - Output:
+[2025-11-17T13:25:46.539+0000] {subprocess.py:93} INFO - Connected to Kafka producer.
+[2025-11-17T13:25:46.540+0000] {subprocess.py:93} INFO - Fetching data for 4 stocks from Alpha Vantage...
+[2025-11-17T13:25:46.540+0000] {subprocess.py:93} INFO - Sending data for RELIANCE.BSE to Kafka...
+[2025-11-17T13:25:46.543+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-11-17T13:25:46.544+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/producer.py", line 107, in <module>
+[2025-11-17T13:25:46.544+0000] {subprocess.py:93} INFO -     main()
+[2025-11-17T13:25:46.544+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/producer.py", line 86, in main
+[2025-11-17T13:25:46.544+0000] {subprocess.py:93} INFO -     producer.send(KAFKA_TOPIC, value=stock_data)
+[2025-11-17T13:25:46.545+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.8/site-packages/kafka/producer/kafka.py", line 840, in send
+[2025-11-17T13:25:46.545+0000] {subprocess.py:93} INFO -     self._wait_on_metadata(topic, timer.timeout_ms)
+[2025-11-17T13:25:46.545+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.8/site-packages/kafka/producer/kafka.py", line 964, in _wait_on_metadata
+[2025-11-17T13:25:46.546+0000] {subprocess.py:93} INFO -     raise Errors.KafkaTimeoutError(
+[2025-11-17T13:25:46.547+0000] {subprocess.py:93} INFO - kafka.errors.KafkaTimeoutError: KafkaTimeoutError: Failed to update metadata after 60.0 secs.
+[2025-11-17T13:25:46.595+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-11-17T13:25:46.605+0000] {taskinstance.py:2699} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-11-17T13:25:46.609+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=stock_etl_pipeline, task_id=run_producer, execution_date=20251117T132441, start_date=20251117T132445, end_date=20251117T132546
+[2025-11-17T13:25:46.630+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 45 for task run_producer (Bash command failed. The command returned a non-zero exit code 1.; 1054)
+[2025-11-17T13:25:46.654+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-11-17T13:25:46.673+0000] {taskinstance.py:3281} INFO - 0 downstream tasks scheduled from follow-on schedule check

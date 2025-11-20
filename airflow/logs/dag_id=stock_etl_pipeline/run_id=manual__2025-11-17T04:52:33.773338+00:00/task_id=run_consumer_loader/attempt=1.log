@@ -1,0 +1,40 @@
+[2025-11-17T05:31:19.318+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T04:52:33.773338+00:00 [queued]>
+[2025-11-17T05:31:19.327+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T04:52:33.773338+00:00 [queued]>
+[2025-11-17T05:31:19.329+0000] {taskinstance.py:2171} INFO - Starting attempt 1 of 2
+[2025-11-17T05:31:19.357+0000] {taskinstance.py:2192} INFO - Executing <Task(BashOperator): run_consumer_loader> on 2025-11-17 04:52:33.773338+00:00
+[2025-11-17T05:31:19.364+0000] {standard_task_runner.py:60} INFO - Started process 2032 to run task
+[2025-11-17T05:31:19.370+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'stock_etl_pipeline', 'run_consumer_loader', 'manual__2025-11-17T04:52:33.773338+00:00', '--job-id', '9', '--raw', '--subdir', 'DAGS_FOLDER/stock_pipeline_dag.py', '--cfg-path', '/tmp/tmp37yowxqu']
+[2025-11-17T05:31:19.372+0000] {standard_task_runner.py:88} INFO - Job 9: Subtask run_consumer_loader
+[2025-11-17T05:31:19.391+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.8/site-packages/airflow/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-11-17T05:31:19.417+0000] {task_command.py:423} INFO - Running <TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T04:52:33.773338+00:00 [running]> on host ba7cbeaad539
+[2025-11-17T05:31:19.659+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='ganapathikannikeswaran@gmail.com' AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='stock_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_consumer_loader' AIRFLOW_CTX_EXECUTION_DATE='2025-11-17T04:52:33.773338+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-17T04:52:33.773338+00:00'
+[2025-11-17T05:31:19.661+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-11-17T05:31:19.661+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'pip install kafka-python crate && python /opt/airflow/scripts/consumer_loader.py']
+[2025-11-17T05:31:19.677+0000] {subprocess.py:86} INFO - Output:
+[2025-11-17T05:31:20.238+0000] {subprocess.py:93} INFO - Defaulting to user installation because normal site-packages is not writeable
+[2025-11-17T05:31:20.479+0000] {subprocess.py:93} INFO - Requirement already satisfied: kafka-python in /home/airflow/.local/lib/python3.8/site-packages (2.2.15)
+[2025-11-17T05:31:20.863+0000] {subprocess.py:93} INFO - Collecting crate
+[2025-11-17T05:31:21.086+0000] {subprocess.py:93} INFO -   Downloading crate-2.0.0-py3-none-any.whl.metadata (5.6 kB)
+[2025-11-17T05:31:22.072+0000] {subprocess.py:93} INFO - Collecting orjson<4 (from crate)
+[2025-11-17T05:31:22.135+0000] {subprocess.py:93} INFO -   Downloading orjson-3.10.15-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (41 kB)
+[2025-11-17T05:31:22.198+0000] {subprocess.py:93} INFO -      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.8/41.8 kB 583.8 kB/s eta 0:00:00
+[2025-11-17T05:31:22.201+0000] {subprocess.py:93} INFO - Requirement already satisfied: urllib3 in /home/airflow/.local/lib/python3.8/site-packages (from crate) (1.26.18)
+[2025-11-17T05:31:22.296+0000] {subprocess.py:93} INFO - Collecting verlib2 (from crate)
+[2025-11-17T05:31:22.357+0000] {subprocess.py:93} INFO -   Downloading verlib2-0.3.1-py3-none-any.whl.metadata (5.4 kB)
+[2025-11-17T05:31:22.455+0000] {subprocess.py:93} INFO - Downloading crate-2.0.0-py3-none-any.whl (32 kB)
+[2025-11-17T05:31:22.530+0000] {subprocess.py:93} INFO - Downloading orjson-3.10.15-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
+[2025-11-17T05:31:22.605+0000] {subprocess.py:93} INFO -    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.1/130.1 kB 1.7 MB/s eta 0:00:00
+[2025-11-17T05:31:22.669+0000] {subprocess.py:93} INFO - Downloading verlib2-0.3.1-py3-none-any.whl (14 kB)
+[2025-11-17T05:31:27.727+0000] {subprocess.py:93} INFO - Installing collected packages: verlib2, orjson, crate
+[2025-11-17T05:31:27.837+0000] {subprocess.py:93} INFO - Successfully installed crate-2.0.0 orjson-3.10.15 verlib2-0.3.1
+[2025-11-17T05:31:27.843+0000] {subprocess.py:93} INFO - 
+[2025-11-17T05:31:27.843+0000] {subprocess.py:93} INFO - [notice] A new release of pip is available: 23.3.2 -> 25.0.1
+[2025-11-17T05:31:27.843+0000] {subprocess.py:93} INFO - [notice] To update, run: python -m pip install --upgrade pip
+[2025-11-17T05:31:33.602+0000] {subprocess.py:93} INFO - Connected to CrateDB.
+[2025-11-17T05:31:33.605+0000] {subprocess.py:93} INFO - Connected to Kafka consumer.
+[2025-11-17T05:31:33.606+0000] {subprocess.py:93} INFO - Starting consumer loop...
+[2025-11-17T05:31:33.606+0000] {subprocess.py:93} INFO - Consumer job finished. Processed 0 messages.
+[2025-11-17T05:31:33.645+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-11-17T05:31:33.663+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=stock_etl_pipeline, task_id=run_consumer_loader, execution_date=20251117T045233, start_date=20251117T053119, end_date=20251117T053133
+[2025-11-17T05:31:33.688+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-11-17T05:31:33.699+0000] {taskinstance.py:3281} INFO - 1 downstream tasks scheduled from follow-on schedule check

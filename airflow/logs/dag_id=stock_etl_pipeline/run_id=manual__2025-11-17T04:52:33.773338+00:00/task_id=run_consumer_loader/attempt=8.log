@@ -1,0 +1,50 @@
+[2025-11-17T07:51:54.219+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T04:52:33.773338+00:00 [queued]>
+[2025-11-17T07:51:54.224+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T04:52:33.773338+00:00 [queued]>
+[2025-11-17T07:51:54.225+0000] {taskinstance.py:2171} INFO - Starting attempt 8 of 8
+[2025-11-17T07:51:54.238+0000] {taskinstance.py:2192} INFO - Executing <Task(BashOperator): run_consumer_loader> on 2025-11-17 04:52:33.773338+00:00
+[2025-11-17T07:51:54.242+0000] {standard_task_runner.py:60} INFO - Started process 2756 to run task
+[2025-11-17T07:51:54.245+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'stock_etl_pipeline', 'run_consumer_loader', 'manual__2025-11-17T04:52:33.773338+00:00', '--job-id', '37', '--raw', '--subdir', 'DAGS_FOLDER/stock_pipeline_dag.py', '--cfg-path', '/tmp/tmpx_2qn19y']
+[2025-11-17T07:51:54.246+0000] {standard_task_runner.py:88} INFO - Job 37: Subtask run_consumer_loader
+[2025-11-17T07:51:54.257+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.8/site-packages/airflow/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-11-17T07:51:54.273+0000] {task_command.py:423} INFO - Running <TaskInstance: stock_etl_pipeline.run_consumer_loader manual__2025-11-17T04:52:33.773338+00:00 [running]> on host 8063461b3df9
+[2025-11-17T07:51:54.417+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='ganapathikannikeswaran@gmail.com' AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='stock_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_consumer_loader' AIRFLOW_CTX_EXECUTION_DATE='2025-11-17T04:52:33.773338+00:00' AIRFLOW_CTX_TRY_NUMBER='8' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-17T04:52:33.773338+00:00'
+[2025-11-17T07:51:54.418+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-11-17T07:51:54.419+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/airflow/scripts/consumer_loader.py']
+[2025-11-17T07:51:54.427+0000] {subprocess.py:86} INFO - Output:
+[2025-11-17T07:51:54.872+0000] {subprocess.py:93} INFO - Connected to CrateDB.
+[2025-11-17T07:51:54.873+0000] {subprocess.py:93} INFO - Connected to Kafka consumer.
+[2025-11-17T07:51:54.876+0000] {subprocess.py:93} INFO - Truncating 'stocks' table before load...
+[2025-11-17T07:51:54.877+0000] {subprocess.py:93} INFO - Error truncating table: SQLParseException[line 1:1: mismatched input 'TRUNCATE' expecting {'SELECT', 'DEALLOCATE', 'FETCH', 'END', 'WITH', 'CREATE', 'ALTER', 'KILL', 'CLOSE', 'BEGIN', 'START', 'COMMIT', 'ANALYZE', 'DISCARD', 'EXPLAIN', 'SHOW', 'OPTIMIZE', 'REFRESH', 'RESTORE', 'DROP', 'INSERT', 'VALUES', 'DELETE', 'UPDATE', 'SET', 'RESET', 'COPY', 'GRANT', 'DENY', 'REVOKE', 'DECLARE'}]
+[2025-11-17T07:51:54.877+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-11-17T07:51:54.878+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/consumer_loader.py", line 95, in <module>
+[2025-11-17T07:51:54.878+0000] {subprocess.py:93} INFO -     main()
+[2025-11-17T07:51:54.878+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/consumer_loader.py", line 60, in main
+[2025-11-17T07:51:54.880+0000] {subprocess.py:93} INFO -     raise e
+[2025-11-17T07:51:54.880+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/consumer_loader.py", line 56, in main
+[2025-11-17T07:51:54.881+0000] {subprocess.py:93} INFO -     cursor.execute("TRUNCATE TABLE stocks")
+[2025-11-17T07:51:54.881+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.8/site-packages/crate/client/cursor.py", line 57, in execute
+[2025-11-17T07:51:54.885+0000] {subprocess.py:93} INFO -     self._result = self.connection.client.sql(
+[2025-11-17T07:51:54.886+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.8/site-packages/crate/client/http.py", line 508, in sql
+[2025-11-17T07:51:54.886+0000] {subprocess.py:93} INFO -     content = self._json_request("POST", self.path, data=data)
+[2025-11-17T07:51:54.886+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.8/site-packages/crate/client/http.py", line 640, in _json_request
+[2025-11-17T07:51:54.887+0000] {subprocess.py:93} INFO -     _raise_for_status(response)
+[2025-11-17T07:51:54.887+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.8/site-packages/crate/client/http.py", line 234, in _raise_for_status
+[2025-11-17T07:51:54.887+0000] {subprocess.py:93} INFO -     return _raise_for_status_real(response)
+[2025-11-17T07:51:54.888+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.8/site-packages/crate/client/http.py", line 266, in _raise_for_status_real
+[2025-11-17T07:51:54.888+0000] {subprocess.py:93} INFO -     raise ProgrammingError(
+[2025-11-17T07:51:54.889+0000] {subprocess.py:93} INFO - crate.client.exceptions.ProgrammingError: SQLParseException[line 1:1: mismatched input 'TRUNCATE' expecting {'SELECT', 'DEALLOCATE', 'FETCH', 'END', 'WITH', 'CREATE', 'ALTER', 'KILL', 'CLOSE', 'BEGIN', 'START', 'COMMIT', 'ANALYZE', 'DISCARD', 'EXPLAIN', 'SHOW', 'OPTIMIZE', 'REFRESH', 'RESTORE', 'DROP', 'INSERT', 'VALUES', 'DELETE', 'UPDATE', 'SET', 'RESET', 'COPY', 'GRANT', 'DENY', 'REVOKE', 'DECLARE'}]
+[2025-11-17T07:51:54.970+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-11-17T07:51:54.979+0000] {taskinstance.py:2699} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-11-17T07:51:54.983+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=stock_etl_pipeline, task_id=run_consumer_loader, execution_date=20251117T045233, start_date=20251117T075154, end_date=20251117T075154
+[2025-11-17T07:51:54.997+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.8/site-packages/airflow/utils/email.py:154 RemovedInAirflow3Warning: Fetching SMTP credentials from configuration variables will be deprecated in a future release. Please set credentials using a connection instead.
+[2025-11-17T07:51:54.998+0000] {email.py:270} INFO - Email alerting: attempt 1
+[2025-11-17T07:51:56.552+0000] {email.py:281} INFO - Sent an alert email to ['ganapathikannikeswaran@gmail.com']
+[2025-11-17T07:51:58.514+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 37 for task run_consumer_loader (Bash command failed. The command returned a non-zero exit code 1.; 2756)
+[2025-11-17T07:51:58.535+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-11-17T07:51:58.562+0000] {taskinstance.py:3281} INFO - 0 downstream tasks scheduled from follow-on schedule check

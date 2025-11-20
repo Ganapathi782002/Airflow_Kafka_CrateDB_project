@@ -1,0 +1,86 @@
+[2025-11-17T05:25:25.726+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T04:52:33.773338+00:00 [queued]>
+[2025-11-17T05:25:25.731+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T04:52:33.773338+00:00 [queued]>
+[2025-11-17T05:25:25.731+0000] {taskinstance.py:2171} INFO - Starting attempt 5 of 6
+[2025-11-17T05:25:25.743+0000] {taskinstance.py:2192} INFO - Executing <Task(BashOperator): run_producer> on 2025-11-17 04:52:33.773338+00:00
+[2025-11-17T05:25:25.748+0000] {standard_task_runner.py:60} INFO - Started process 1712 to run task
+[2025-11-17T05:25:25.750+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'stock_etl_pipeline', 'run_producer', 'manual__2025-11-17T04:52:33.773338+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/stock_pipeline_dag.py', '--cfg-path', '/tmp/tmp4_7gdg1p']
+[2025-11-17T05:25:25.752+0000] {standard_task_runner.py:88} INFO - Job 6: Subtask run_producer
+[2025-11-17T05:25:25.764+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.8/site-packages/airflow/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-11-17T05:25:25.781+0000] {task_command.py:423} INFO - Running <TaskInstance: stock_etl_pipeline.run_producer manual__2025-11-17T04:52:33.773338+00:00 [running]> on host ba7cbeaad539
+[2025-11-17T05:25:25.981+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='ganapathikannikeswaran@gmail.com' AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='stock_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_producer' AIRFLOW_CTX_EXECUTION_DATE='2025-11-17T04:52:33.773338+00:00' AIRFLOW_CTX_TRY_NUMBER='5' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-17T04:52:33.773338+00:00'
+[2025-11-17T05:25:25.981+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-11-17T05:25:25.982+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'pip install "yfinance==0.2.37" "multitasking==0.0.11" kafka-python && python /opt/airflow/scripts/producer.py']
+[2025-11-17T05:25:25.991+0000] {subprocess.py:86} INFO - Output:
+[2025-11-17T05:25:26.317+0000] {subprocess.py:93} INFO - Defaulting to user installation because normal site-packages is not writeable
+[2025-11-17T05:25:26.713+0000] {subprocess.py:93} INFO - Collecting yfinance==0.2.37
+[2025-11-17T05:25:26.960+0000] {subprocess.py:93} INFO -   Downloading yfinance-0.2.37-py2.py3-none-any.whl.metadata (11 kB)
+[2025-11-17T05:25:27.050+0000] {subprocess.py:93} INFO - Collecting multitasking==0.0.11
+[2025-11-17T05:25:27.106+0000] {subprocess.py:93} INFO -   Downloading multitasking-0.0.11-py3-none-any.whl.metadata (5.5 kB)
+[2025-11-17T05:25:27.114+0000] {subprocess.py:93} INFO - Requirement already satisfied: kafka-python in /home/airflow/.local/lib/python3.8/site-packages (2.2.15)
+[2025-11-17T05:25:27.126+0000] {subprocess.py:93} INFO - Requirement already satisfied: pandas>=1.3.0 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (2.0.3)
+[2025-11-17T05:25:27.126+0000] {subprocess.py:93} INFO - Requirement already satisfied: numpy>=1.16.5 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (1.24.4)
+[2025-11-17T05:25:27.127+0000] {subprocess.py:93} INFO - Requirement already satisfied: requests>=2.31 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (2.31.0)
+[2025-11-17T05:25:27.129+0000] {subprocess.py:93} INFO - Requirement already satisfied: lxml>=4.9.1 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (4.9.3)
+[2025-11-17T05:25:27.203+0000] {subprocess.py:93} INFO - Collecting appdirs>=1.4.4 (from yfinance==0.2.37)
+[2025-11-17T05:25:27.258+0000] {subprocess.py:93} INFO -   Downloading appdirs-1.4.4-py2.py3-none-any.whl.metadata (9.0 kB)
+[2025-11-17T05:25:27.270+0000] {subprocess.py:93} INFO - Requirement already satisfied: pytz>=2022.5 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (2023.3.post1)
+[2025-11-17T05:25:27.271+0000] {subprocess.py:93} INFO - Requirement already satisfied: frozendict>=2.3.4 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (2.4.7)
+[2025-11-17T05:25:27.271+0000] {subprocess.py:93} INFO - Requirement already satisfied: peewee>=3.16.2 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (3.18.3)
+[2025-11-17T05:25:27.272+0000] {subprocess.py:93} INFO - Requirement already satisfied: beautifulsoup4>=4.11.1 in /home/airflow/.local/lib/python3.8/site-packages (from yfinance==0.2.37) (4.12.2)
+[2025-11-17T05:25:27.350+0000] {subprocess.py:93} INFO - Collecting html5lib>=1.1 (from yfinance==0.2.37)
+[2025-11-17T05:25:27.405+0000] {subprocess.py:93} INFO -   Downloading html5lib-1.1-py2.py3-none-any.whl.metadata (16 kB)
+[2025-11-17T05:25:27.433+0000] {subprocess.py:93} INFO - Requirement already satisfied: soupsieve>1.2 in /home/airflow/.local/lib/python3.8/site-packages (from beautifulsoup4>=4.11.1->yfinance==0.2.37) (2.5)
+[2025-11-17T05:25:27.443+0000] {subprocess.py:93} INFO - Requirement already satisfied: six>=1.9 in /home/airflow/.local/lib/python3.8/site-packages (from html5lib>=1.1->yfinance==0.2.37) (1.16.0)
+[2025-11-17T05:25:27.516+0000] {subprocess.py:93} INFO - Collecting webencodings (from html5lib>=1.1->yfinance==0.2.37)
+[2025-11-17T05:25:27.572+0000] {subprocess.py:93} INFO -   Downloading webencodings-0.5.1-py2.py3-none-any.whl.metadata (2.1 kB)
+[2025-11-17T05:25:27.669+0000] {subprocess.py:93} INFO - Requirement already satisfied: python-dateutil>=2.8.2 in /home/airflow/.local/lib/python3.8/site-packages (from pandas>=1.3.0->yfinance==0.2.37) (2.8.2)
+[2025-11-17T05:25:27.670+0000] {subprocess.py:93} INFO - Requirement already satisfied: tzdata>=2022.1 in /home/airflow/.local/lib/python3.8/site-packages (from pandas>=1.3.0->yfinance==0.2.37) (2023.3)
+[2025-11-17T05:25:27.681+0000] {subprocess.py:93} INFO - Requirement already satisfied: charset-normalizer<4,>=2 in /home/airflow/.local/lib/python3.8/site-packages (from requests>=2.31->yfinance==0.2.37) (3.3.2)
+[2025-11-17T05:25:27.682+0000] {subprocess.py:93} INFO - Requirement already satisfied: idna<4,>=2.5 in /home/airflow/.local/lib/python3.8/site-packages (from requests>=2.31->yfinance==0.2.37) (3.6)
+[2025-11-17T05:25:27.682+0000] {subprocess.py:93} INFO - Requirement already satisfied: urllib3<3,>=1.21.1 in /home/airflow/.local/lib/python3.8/site-packages (from requests>=2.31->yfinance==0.2.37) (1.26.18)
+[2025-11-17T05:25:27.683+0000] {subprocess.py:93} INFO - Requirement already satisfied: certifi>=2017.4.17 in /home/airflow/.local/lib/python3.8/site-packages (from requests>=2.31->yfinance==0.2.37) (2025.11.12)
+[2025-11-17T05:25:27.776+0000] {subprocess.py:93} INFO - Downloading yfinance-0.2.37-py2.py3-none-any.whl (72 kB)
+[2025-11-17T05:25:27.849+0000] {subprocess.py:93} INFO -    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.0/73.0 kB 983.6 kB/s eta 0:00:00
+[2025-11-17T05:25:27.906+0000] {subprocess.py:93} INFO - Downloading multitasking-0.0.11-py3-none-any.whl (8.5 kB)
+[2025-11-17T05:25:27.967+0000] {subprocess.py:93} INFO - Downloading appdirs-1.4.4-py2.py3-none-any.whl (9.6 kB)
+[2025-11-17T05:25:28.030+0000] {subprocess.py:93} INFO - Downloading html5lib-1.1-py2.py3-none-any.whl (112 kB)
+[2025-11-17T05:25:28.061+0000] {subprocess.py:93} INFO -    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 112.2/112.2 kB 3.6 MB/s eta 0:00:00
+[2025-11-17T05:25:28.117+0000] {subprocess.py:93} INFO - Downloading webencodings-0.5.1-py2.py3-none-any.whl (11 kB)
+[2025-11-17T05:25:33.354+0000] {subprocess.py:93} INFO - Installing collected packages: webencodings, multitasking, appdirs, html5lib, yfinance
+[2025-11-17T05:25:33.372+0000] {subprocess.py:93} INFO -   Attempting uninstall: multitasking
+[2025-11-17T05:25:33.376+0000] {subprocess.py:93} INFO -     Found existing installation: multitasking 0.0.12
+[2025-11-17T05:25:33.379+0000] {subprocess.py:93} INFO -     Uninstalling multitasking-0.0.12:
+[2025-11-17T05:25:33.380+0000] {subprocess.py:93} INFO -       Successfully uninstalled multitasking-0.0.12
+[2025-11-17T05:25:33.542+0000] {subprocess.py:93} INFO -   Attempting uninstall: yfinance
+[2025-11-17T05:25:33.546+0000] {subprocess.py:93} INFO -     Found existing installation: yfinance 0.2.66
+[2025-11-17T05:25:33.553+0000] {subprocess.py:93} INFO -     Uninstalling yfinance-0.2.66:
+[2025-11-17T05:25:33.556+0000] {subprocess.py:93} INFO -       Successfully uninstalled yfinance-0.2.66
+[2025-11-17T05:25:33.747+0000] {subprocess.py:93} INFO - Successfully installed appdirs-1.4.4 html5lib-1.1 multitasking-0.0.11 webencodings-0.5.1 yfinance-0.2.37
+[2025-11-17T05:25:33.757+0000] {subprocess.py:93} INFO - 
+[2025-11-17T05:25:33.757+0000] {subprocess.py:93} INFO - [notice] A new release of pip is available: 23.3.2 -> 25.0.1
+[2025-11-17T05:25:33.758+0000] {subprocess.py:93} INFO - [notice] To update, run: python -m pip install --upgrade pip
+[2025-11-17T05:26:10.821+0000] {subprocess.py:93} INFO - Kafka not available. Retrying in 5 seconds... (5 retries left)
+[2025-11-17T05:26:10.821+0000] {subprocess.py:93} INFO - Kafka not available. Retrying in 5 seconds... (4 retries left)
+[2025-11-17T05:26:10.821+0000] {subprocess.py:93} INFO - Kafka not available. Retrying in 5 seconds... (3 retries left)
+[2025-11-17T05:26:10.821+0000] {subprocess.py:93} INFO - Kafka not available. Retrying in 5 seconds... (2 retries left)
+[2025-11-17T05:26:10.823+0000] {subprocess.py:93} INFO - Kafka not available. Retrying in 5 seconds... (1 retries left)
+[2025-11-17T05:26:10.823+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-11-17T05:26:10.824+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/producer.py", line 81, in <module>
+[2025-11-17T05:26:10.824+0000] {subprocess.py:93} INFO -     main()
+[2025-11-17T05:26:10.824+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/producer.py", line 62, in main
+[2025-11-17T05:26:10.824+0000] {subprocess.py:93} INFO -     producer = create_producer()
+[2025-11-17T05:26:10.824+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/producer.py", line 29, in create_producer
+[2025-11-17T05:26:10.824+0000] {subprocess.py:93} INFO -     raise Exception("Could not connect to Kafka. Aborting.")
+[2025-11-17T05:26:10.825+0000] {subprocess.py:93} INFO - Exception: Could not connect to Kafka. Aborting.
+[2025-11-17T05:26:10.965+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-11-17T05:26:10.973+0000] {taskinstance.py:2699} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-11-17T05:26:10.976+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=stock_etl_pipeline, task_id=run_producer, execution_date=20251117T045233, start_date=20251117T052525, end_date=20251117T052610
+[2025-11-17T05:26:10.995+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 6 for task run_producer (Bash command failed. The command returned a non-zero exit code 1.; 1712)
+[2025-11-17T05:26:11.026+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-11-17T05:26:11.046+0000] {taskinstance.py:3281} INFO - 0 downstream tasks scheduled from follow-on schedule check
